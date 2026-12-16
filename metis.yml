@@ -56,6 +56,12 @@ services:
     stop_grace_period: 5m
     env_file:
       - ./l2geth.env
+    # A bare "l2geth" alias is shared by every l2geth stack on a common Docker network (for example behind Traefik), so it can resolve
+    # to another chain. This alias is unique to this stack and is what the replica healthcheck targets.
+    networks:
+      default:
+        aliases:
+          - metis-l2geth
     depends_on:
       l1dtl:
         condition: service_healthy
